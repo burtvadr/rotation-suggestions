@@ -55,8 +55,9 @@ Monitor KCM have the same relationship.
   6.7.5 on Wayland (KWin), reported in
   [issue #1](https://github.com/burtvadr/rotation-suggestions/issues/1) and
   [PR #2](https://github.com/burtvadr/rotation-suggestions/pull/2). The backend
-  also builds and passes the mapping test against libkscreen 6.8.4, which
-  removed the `Config::supportedFeatures()` query.
+  also builds and passes the mapping test against libkscreen 6.8.4. libkscreen
+  6.8 removed the `Config::supportedFeatures()` query, so availability is
+  inferred from the accelerometer and the enabled output.
 
 The KScreen backend is the upstream-facing implementation. Testing on other
 2-in-1 hardware and on Plasma 6.8 is welcome.
