@@ -15,10 +15,9 @@ Repository: <https://github.com/burtvadr/rotation-suggestions>
   </tr>
 </table>
 
-These recordings show the front-end UI/UX only. They are not a Wayland test;
-the KScreen backend remains compile-tested only. They were recorded on the
-L4T/X11 test device. See [media/README.md](media/README.md) for the demo and
-reference files.
+These recordings show the front-end UI/UX only. They were recorded on the
+L4T/X11 test device, not on the Wayland test device. See
+[media/README.md](media/README.md) for the demo and reference files.
 
 Two native Plasma 6 tray items:
 
@@ -52,14 +51,18 @@ Monitor KCM have the same relationship.
   6.7.5 on X11, including a physical orientation change: the Active suggestion
   appeared, tapping it rotated the screen, and it dismissed after 8 seconds.
   The Passive Auto-rotate item was also tested.
-- `kscreen`: **compile-tested only**. It has not been run on a Wayland session
-  with an accelerometer yet. A test on a Lenovo Yoga laptop is pending.
+- `kscreen`: runtime-tested on a Lenovo ThinkPad X1 Yoga Gen 8 with Plasma
+  6.7.5 on Wayland (KWin), reported in
+  [issue #1](https://github.com/burtvadr/rotation-suggestions/issues/1) and
+  [PR #2](https://github.com/burtvadr/rotation-suggestions/pull/2). The backend
+  also builds and passes the mapping test against libkscreen 6.8.4, which
+  removed the `Config::supportedFeatures()` query.
 
-The KScreen backend is the upstream-facing implementation. Treat it as
-untested until that hardware test is complete.
+The KScreen backend is the upstream-facing implementation. Testing on other
+2-in-1 hardware and on Plasma 6.8 is welcome.
 
-The demos at the top show the front-end UI/UX only. They are not a Wayland
-test and do not change the KScreen testing status.
+The demos at the top show the front-end UI/UX only and were recorded on the
+L4T/X11 device. They are not the Wayland test.
 
 ## Backends
 
@@ -91,6 +94,7 @@ Requirements:
 - Qt 6.5 or newer
 - Extra CMake Modules and KDE Frameworks 6
 - For the `kscreen` backend: libkscreen 6.7 or newer development files
+  (tested with 6.7.5 and 6.8.4)
 
 At runtime, the applet reads the accelerometer through `iio-sensor-proxy`.
 

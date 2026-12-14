@@ -6,20 +6,22 @@ Plasma's own **Display and Monitor** settings.
 ## Requirements
 
 - Plasma 6.7 or newer running on Wayland
-- KScreen and libkscreen 6.7 or newer
+- KScreen and libkscreen 6.7 or newer (6.8 is supported)
 - `iio-sensor-proxy` for the accelerometer
 - Build dependencies: `extra-cmake-modules`, Qt 6 development files, and
   `libkscreen` development files
 
 ## Status
 
-The KScreen backend is **compile-tested only**. It has not been run on a
-Wayland session with an accelerometer. A test on a Lenovo Yoga laptop is
-pending; until then, treat the Wayland path as untested. The L4T backend is
-runtime-tested on the Switch.
+The KScreen backend is runtime-tested on a Lenovo ThinkPad X1 Yoga Gen 8 with
+Plasma 6.7.5 on Wayland (KWin), as reported in
+[issue #1](https://github.com/burtvadr/rotation-suggestions/issues/1) and
+[PR #2](https://github.com/burtvadr/rotation-suggestions/pull/2). It also
+builds and passes the mapping test against libkscreen 6.8.4. The L4T backend
+is runtime-tested on the Switch.
 
-The [demo recordings](../media/README.md#demo) show the front-end UI/UX only.
-They are not a Wayland test and do not change the KScreen testing status.
+The [demo recordings](../media/README.md#demo) show the front-end UI/UX only
+and were recorded on the L4T/X11 device.
 
 ## How it works
 
@@ -36,8 +38,10 @@ They are not a Wayland test and do not change the KScreen testing status.
   claimed, one output is enabled, and the orientation is known. It applies a
   manual rotation with `SetConfigOperation`.
 - The **Auto-rotate** toggle is a `Passive` tray item. It hides itself when no
-  accelerometer is available or the compositor does not advertise KScreen's
-  `AutoRotation` feature.
+  accelerometer is available or no output is enabled.
+- libkscreen 6.8 removed `Config::supportedFeatures()`; availability is
+  inferred from the accelerometer and the enabled output. The KWin backend
+  always supports automatic rotation.
 - The suggestion uses `HiddenStatus` when it has nothing to show, so it does
   not occupy a permanent panel slot.
 - It uses the `ApplicationStatus` tray category, the earliest normal tray
@@ -97,8 +101,7 @@ The Fedora spec is `packaging/plasma-rotation-suggestions.spec`.
 
 ## Limitations
 
-- **Wayland runtime testing is pending.** The backend compiles, but it has not
-  been run on a Wayland session with an accelerometer. A Lenovo Yoga test is
-  pending. Verify the applet on the target compositor before relying on it.
+- Runtime testing so far is one ThinkPad X1 Yoga Gen 8 report on Plasma 6.7.5.
+  Testing on Plasma 6.8 and other 2-in-1 hardware is welcome.
 - KScreen does not update an X11 touch transformation matrix. Use the L4T
   backend on X11 systems whose rotation script owns touch mapping.

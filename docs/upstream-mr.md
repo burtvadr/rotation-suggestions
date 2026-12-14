@@ -6,8 +6,8 @@ maintainer before posting.
 
 ## Recommended path
 
-1. Open an issue/RFC in `plasma/kdeplasma-addons` first. This is a new UX,
-   and the KScreen/Wayland path is not runtime-tested yet.
+1. Open an issue/RFC in `plasma/kdeplasma-addons` first. This is a new UX;
+   the KScreen/Wayland path has one confirmed 2-in-1 test.
 2. Ask whether the suggestion belongs in `kdeplasma-addons` or should be
    integrated into KScreen/KWin instead.
 3. Publish a public fork/branch, add a small test for `RotationMapping`, and
@@ -58,10 +58,9 @@ slot.
 The suggestion claims `iio-sensor-proxy` only while automatic rotation is off,
 and only appears when the sensor is available and claimed. The `Passive`
 Auto-rotate tray item turns automatic rotation on or off, and is hidden when no
-accelerometer or no KScreen `AutoRotation` support is available. It is a
-quick-access entry point for the same `AutoRotatePolicy`, like the existing
-Display Configuration tray item next to the Display & Monitor KCM. It does not
-add a second mechanism.
+accelerometer is available. It is a quick-access entry point for the same
+`AutoRotatePolicy`, like the existing Display Configuration tray item next to
+the Display & Monitor KCM. It does not add a second mechanism.
 
 ## Relationship to existing upstream work
 
@@ -84,16 +83,16 @@ mechanism.
 
 ## Testing
 
-- Builds against Plasma 6.7.5 and libkscreen 6.7.5 on Fedora 44.
+- Builds against Plasma 6.7.5 / libkscreen 6.7.5 on Fedora 44 and against
+  libkscreen 6.8.4 on Arch Linux.
 - A unit test covers the orientation-to-rotation mapping.
-- The KScreen/Wayland runtime path has **not** been tested on a sensor-equipped
-  device yet. The only runtime test so far is the downstream Fedora L4T/X11
-  backend on a Nintendo Switch; it is not part of this proposal. A test on a
-  Lenovo Yoga laptop is pending.
-- Testing on other 2-in-1 hardware would be very welcome.
+- The KScreen/Wayland runtime path is confirmed on a Lenovo ThinkPad X1 Yoga
+  Gen 8 with Plasma 6.7.5 and KWin Wayland. The downstream Fedora L4T/X11
+  backend on a Nintendo Switch is not part of this proposal.
+- Testing on Plasma 6.8 and other 2-in-1 hardware would be very welcome.
 
-The recordings below show the front-end UI/UX only. They are not a Wayland
-test.
+The recordings below show the front-end UI/UX only and were recorded on the
+downstream L4T/X11 test device, not on the Wayland test device.
 
 ## Demo
 
@@ -110,7 +109,7 @@ test.
   </tr>
 </table>
 
-Front-end preview only. The KScreen/Wayland backend is not runtime-tested yet.
+Front-end preview only, recorded on the downstream L4T/X11 test device.
 
 ## Open questions
 
@@ -169,28 +168,30 @@ This adds two small tray items for the same KScreen `AutoRotatePolicy`.
 
 The suggestion claims `iio-sensor-proxy` only while needed, and only appears
 when the sensor is available and claimed and automatic rotation is off. The
-Auto-rotate tray item is hidden when no accelerometer or no KScreen
-`AutoRotation` support is available. Both use the existing `AutoRotatePolicy` /
-`SetConfigOperation` API and do not reimplement auto-rotation or touch mapping.
+Auto-rotate tray item is hidden when no accelerometer is available. Both use
+the existing `AutoRotatePolicy` / `SetConfigOperation` API and do not
+reimplement auto-rotation or touch mapping.
 
 The second commit is independent and can be split into a follow-up MR or
 dropped if reviewers prefer. The MR contains only the KScreen backend.
 
-This is a draft because the KScreen/Wayland path has not yet been runtime-tested
-on a sensor-equipped device.
+This is a draft pending maintainer feedback on the approach and placement.
 
 ## Testing
 
-- Build: Plasma 6.7.5, libkscreen 6.7.5, Fedora 44.
+- Build: Plasma 6.7.5 / libkscreen 6.7.5 on Fedora 44; libkscreen 6.8.4 on
+  Arch Linux.
 - Unit test: orientation-to-rotation mapping.
-- KScreen/Wayland runtime: not tested yet; a Lenovo Yoga test is pending.
+- KScreen/Wayland runtime: tested on a Lenovo ThinkPad X1 Yoga Gen 8 with
+  Plasma 6.7.5 and KWin Wayland.
 - Demo: [front-end recordings](https://github.com/burtvadr/rotation-suggestions/blob/main/media/README.md#demo)
-  — front-end UI/UX only, not a Wayland test.
+  — front-end UI/UX only, recorded on the L4T/X11 device.
 
 ## Notes
 
 - Uses no private configuration files. The only new build dependency is
-  libkscreen 6.7; the sensor is read through `iio-sensor-proxy`.
+  libkscreen 6.7; the sensor is read through `iio-sensor-proxy`. The code also
+  builds against 6.8, where the feature query was removed.
 - The Auto-rotate tray item is a quick-access UI, not a second mechanism. Its
   `Passive` placement follows Plasma Mobile's screen rotation quick setting by
   Devin Lin.
@@ -220,7 +221,7 @@ the same KScreen `AutoRotatePolicy` as the Display & Monitor KCM and
 
 The item is a quick-access UI, like the existing Display Configuration tray
 item next to the Display & Monitor KCM. It hides itself when no accelerometer
-or no KScreen `AutoRotation` support is available.
+is available.
 
 This is a follow-up to the rotation suggestion tray item. It can be reviewed
 independently.
@@ -229,7 +230,7 @@ independently.
 ## Demo caption
 
 ```text
-Front-end preview only, recorded on the downstream L4T/X11 test device — the KScreen/Wayland backend is not runtime-tested yet.
+Front-end preview only, recorded on the downstream L4T/X11 test device.
 ```
 
 ## Before posting
@@ -238,7 +239,8 @@ Front-end preview only, recorded on the downstream L4T/X11 test device — the K
 - [x] Publish a public repository and branch.
 - [x] Add a small unit test for `RotationMapping`.
 - [x] Add the demo link and keep the front-end-only disclaimer.
-- [ ] Keep the MR in Draft until the Wayland test or maintainer feedback.
+- [x] Confirm the KScreen/Wayland path on sensor-equipped hardware.
+- [ ] Keep the MR in Draft until maintainer feedback.
 - [ ] Do not include downstream device code or packaging in the upstream MR.
 - [ ] Keep the Auto-rotate tray item as a separate commit so it can be split out.
 - [ ] If reviewers ask to split, do it immediately; that is the intended

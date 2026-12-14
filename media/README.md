@@ -20,7 +20,7 @@ its own term for the same action, so the names follow the source platform:
 | `demo/auto-rotate tray popup.gif` | The Passive Auto-rotate item in **Status and Notifications**, and toggling it. |
 
 All three are 800x450 GIFs recorded on the L4T/X11 test device. They show the
-front-end UI/UX only, not a Wayland test.
+front-end UI/UX only; see the main README for the Wayland test status.
 
 ## reference
 
