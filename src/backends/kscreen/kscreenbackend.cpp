@@ -205,8 +205,9 @@ void KScreenBackend::updateState()
     const QString oldScreenRotation = m_screenRotation;
 
     const KScreen::OutputPtr output = primaryOutput();
+    // libkscreen 6.8 dropped Config::supportedFeatures(); the KWin backend
+    // always supports automatic rotation.
     m_autoRotateAvailable = !m_config.isNull()
-        //&& m_config->supportedFeatures().testFlag(KScreen::Config::Feature::AutoRotation)
         && !output.isNull() && m_sensor->available();
     m_autoRotateEnabled = !output.isNull()
         && output->autoRotatePolicy() != KScreen::Output::AutoRotatePolicy::Never;
